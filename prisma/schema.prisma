@@ -39,7 +39,10 @@ model User {
   // Relationships
   heroes          Hero[]
   games           GameParticipant[]
+  gameSpectators  GameSpectator[]
   guilds          GuildMember[]
+  raidParticipants GuildRaidParticipant[]
+  tournamentEntries TournamentParticipant[]
   achievements    UserAchievement[]
   friends         Friendship[] @relation("UserFriends")
   friendOf        Friendship[] @relation("FriendOfUser")
