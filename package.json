@@ -61,7 +61,7 @@
     "@vercel/analytics": "^1.1.1",
     "@vercel/postgres": "^0.5.1",
     "clsx": "^2.0.0",
-    "date-fns": "^2.30.0",
+    "date-fns": "^4.4.0",
     "framer-motion": "^10.16.16",
     "howler": "^2.2.4",
     "jsonwebtoken": "^9.0.2",
