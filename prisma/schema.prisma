@@ -44,6 +44,9 @@ model User {
   friends         Friendship[] @relation("UserFriends")
   friendOf        Friendship[] @relation("FriendOfUser")
   createdContent  UserContent[]
+  gameSpectators     GameSpectator[]
+  guildRaidMembers   GuildRaidParticipant[]
+  tournamentEntries  TournamentParticipant[]
   
   // Authentication (NextAuth)
   accounts        Account[]
