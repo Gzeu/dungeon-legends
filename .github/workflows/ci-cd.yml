@@ -11,7 +11,7 @@ jobs:
   # 🔍 Code Quality & Testing
   quality-check:
     name: 📊 Quality Assurance
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: 📥 Checkout Code
         uses: actions/checkout@v4
@@ -20,8 +20,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+          
       - name: 📦 Install Dependencies
-        run: npm install
+        run: npm ci
         
       - name: 🔧 TypeScript Check
         run: npm run type-check
@@ -40,7 +42,7 @@ jobs:
   # 🌐 Build & PWA Validation
   build-and-audit:
     name: 🏗️ Build & PWA Audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: quality-check
     steps:
       - name: 📥 Checkout Code
@@ -50,8 +52,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
+          cache: 'npm'
+          
       - name: 📦 Install Dependencies
-        run: npm install
+        run: npm ci
         
       - name: 🏗️ Build Application
         run: npm run build
@@ -69,7 +73,7 @@ jobs:
   # ☁️ Vercel Preview Deployment
   deploy-vercel-preview:
     name: 🌩️ Deploy Vercel Preview
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: quality-check
     if: github.event_name == 'pull_request' || contains(github.ref, 'feature/')
     steps:
@@ -87,7 +91,7 @@ jobs:
   # 🌍 Vercel Production Deployment  
   deploy-vercel-production:
     name: 🌍 Deploy Vercel Production
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: [quality-check, build-and-audit]
     if: github.ref == 'refs/heads/main'
     steps:
@@ -106,7 +110,7 @@ jobs:
   # 📊 Performance Monitoring
   performance-monitor:
     name: 📈 Performance Monitoring
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     needs: deploy-vercel-production
     if: github.ref == 'refs/heads/main'
     steps:
